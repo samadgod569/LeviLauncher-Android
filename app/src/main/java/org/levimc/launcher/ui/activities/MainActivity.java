@@ -112,7 +112,7 @@ public class MainActivity extends BaseActivity {
         showEulaIfNeeded();
         setupOnBackPressedCallback();
 
-        binding.getRoot().post(this::showPostEulaFlow);
+        binding.getRoot().post(postEulaTask);
     }
 
     @Override
@@ -144,6 +144,11 @@ public class MainActivity extends BaseActivity {
                 return true;
             }
         });
+    }
+
+    @Override
+    protected boolean exitsFromTaskRoot() {
+        return true;
     }
 
      private void setupOnBackPressedCallback() {
@@ -318,7 +323,11 @@ public class MainActivity extends BaseActivity {
         }
     }
 
+    private CustomAlertDialog changelogDialog;
+    private final Runnable postEulaTask = this::showPostEulaFlow;
+
     private void showPostEulaFlow() {
+        if (isFinishing() || isDestroyed()) return;
         SharedPreferences prefs = getSharedPreferences("LauncherPrefs", MODE_PRIVATE);
         if (!prefs.getBoolean("eula_accepted", false) || postEulaFlowRunning || launcherInitialized) return;
         if (isInstanceShortcutIntent()) {
@@ -326,7 +335,8 @@ public class MainActivity extends BaseActivity {
             return;
         }
         postEulaFlowRunning = true;
-        ChangelogManager.showIfNeeded(this, () -> {
+        changelogDialog = ChangelogManager.showIfNeeded(this, () -> {
+            changelogDialog = null;
             postEulaFlowRunning = false;
             initializeLauncher();
         });
@@ -353,7 +363,7 @@ public class MainActivity extends BaseActivity {
                 .setPositiveButton(getString(R.string.eula_agree), v -> {
                     getSharedPreferences("LauncherPrefs", MODE_PRIVATE)
                             .edit().putBoolean("eula_accepted", true).apply();
-                    binding.getRoot().postDelayed(this::showPostEulaFlow, 220L);
+                    binding.getRoot().postDelayed(postEulaTask, 220L);
                 })
                 .setNegativeButton(getString(R.string.eula_exit), v -> finishAffinity());
         dia.setCancelable(false);
@@ -380,6 +390,16 @@ public class MainActivity extends BaseActivity {
         if (binding != null && versionManager != null) {
             setLaunchEnabled(true);
         }
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (changelogDialog != null) {
+            changelogDialog.dismissImmediately();
+            changelogDialog = null;
+        }
+        if (binding != null) binding.getRoot().removeCallbacks(postEulaTask);
+        super.onDestroy();
     }
 
     @Override

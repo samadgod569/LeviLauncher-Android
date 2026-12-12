@@ -1,32 +1,31 @@
 {
   "schemaVersion": 1,
-  "headline": "LeviLauncher v1.7.3",
-  "summary": "Added Minecraft 26.70 support for inbuilt mods, fixed PojavControls, and reorganized content downloads into the Resource Hub with LeviMC and CurseForge. Native mods, including upcoming LeviLamina mods, will be published on LeviMC.",
+  "headline": "LeviLauncher v1.7.5",
+  "summary": "Fixed game launch failures, mod import and deletion issues, and package manager regressions introduced in v1.7.4.",
   "sections": [
     {
-      "title": "v1.7.3 - New Features",
+      "title": "v1.7.5 - Fixes",
       "items": [
         {
-          "text": "Added Minecraft 26.70 support for inbuilt mods."
-        }
-      ]
-    },
-    {
-      "title": "v1.7.3 - Improvements",
-      "items": [
-        {
-          "text": "Renamed Content Download to Resource Hub and Marketplace to LeviMC, with LeviMC listed first, followed by CurseForge."
+          "text": "Fixed Minecraft failing to launch due to package manager operations."
         },
         {
-          "text": "Removed the External Mods download catalog. Native mods will now be published on LeviMC, including upcoming LeviLamina mods."
-        }
-      ]
-    },
-    {
-      "title": "v1.7.3 - Fixes",
-      "items": [
+          "text": "Fixed issues with importing, updating, and deleting manually installed mods."
+        },
         {
-          "text": "Fixed PojavControls touch issues"
+          "text": "Fixed existing manually installed content being automatically managed by the package manager."
+        },
+        {
+          "text": "Fixed package manager locks remaining active after interrupted operations."
+        },
+        {
+          "text": "Fixed disabled mods not being removed properly when uninstalled."
+        },
+        {
+          "text": "Fixed mod imports potentially targeting the wrong instance after switching instances."
+        },
+        {
+          "text": "Fixed a launcher crash related to the changelog dialog."
         }
       ]
     }
