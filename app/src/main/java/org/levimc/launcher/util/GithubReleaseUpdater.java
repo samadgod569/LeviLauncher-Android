@@ -188,24 +188,11 @@ public class GithubReleaseUpdater {
         throw last != null ? last : new IOException("no release list");
     }
 
-    public void checkUpdate() {
-        new Thread(() -> {
-            try {
-                String localVersion = localVersion();
-                Release r = fetch(localVersion);
-                if (r != null) {
-                    showUpdateDialog(r.version, r.apkUrl);
-                } else {
-                    activity.runOnUiThread(() ->
-                            Toast.makeText(activity, activity.getString(R.string.already_latest_version, localVersion), Toast.LENGTH_SHORT).show());
-                }
-            } catch (Exception e) {
-                Log.e(TAG, "Update check failed: " + e.getMessage());
-                activity.runOnUiThread(() ->
-                        Toast.makeText(activity, activity.getString(R.string.update_failed, e.getMessage()), Toast.LENGTH_SHORT).show());
-            }
-        }, "update-check").start();
-    }
+    
+public void checkUpdateOnLaunch() {
+    // Automatic update popup disabled.
+}
+    
 
     public void checkUpdateOnLaunch() {
         new Thread(() -> {
