@@ -1,16 +1,17 @@
+
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="primary">#10B981</color>
-    <color name="on_primary">#FFFFFF</color>
+    <color name="primary">#4CC3FF</color>
+    <color name="on_primary">#071923</color>
 
-    <color name="secondary">#34D399</color>
-    <color name="on_secondary">#000000</color>
+    <color name="secondary">#1E95DF</color>
+    <color name="on_secondary">#071923</color>
 
-    <color name="primary_container">#1A3A2A</color>
-    <color name="on_primary_container">#34D399</color>
+    <color name="primary_container">#102B3A</color>
+    <color name="on_primary_container">#8EDBFF</color>
 
-    <color name="tertiary">#7DD3FC</color>
-    <color name="on_tertiary">#000000</color>
+    <color name="tertiary">#34AAED</color>
+    <color name="on_tertiary">#071923</color>
     <color name="external_mod_ad">#FFB74D</color>
 
     <color name="error">#F87171</color>
@@ -21,19 +22,19 @@
     <color name="surface_variant">#1A1A1A</color>
     <color name="on_background">#FAFAFA</color>
     <color name="on_surface">#FAFAFA</color>
-    <color name="on_surface_variant">#34D399</color>
+    <color name="on_surface_variant">#8EDBFF</color>
 
-    <color name="outline">#2C2C2E</color>
+    <color name="outline">#2C3B44</color>
     <color name="divider">#333333</color>
 
     <color name="white">#FFFFFF</color>
     <color name="scrim">#99000000</color>
 
-    <color name="glow_green">#34D399</color>
-    <color name="glow_cyan">#22D3EE</color>
+    <color name="glow_green">#34AAED</color>
+    <color name="glow_cyan">#4CC3FF</color>
 
     <color name="abi_label_text">#FFFFFF</color>
-    <color name="accent_text">#34D399</color>
+    <color name="accent_text">#4CC3FF</color>
 
     <color name="text_primary">#FAFAFA</color>
     <color name="text_secondary">#A1A1AA</color>
@@ -46,7 +47,7 @@
     <color name="ui_input">@color/surface_variant</color>
     <color name="ui_strip">@color/surface</color>
     <color name="ui_muted">#A1A1AA</color>
-    <color name="ui_heading">#10B981</color>
+    <color name="ui_heading">#4CC3FF</color>
     <color name="ui_card_surface">@color/surface</color>
     <color name="ui_card_stroke">#1AFFFFFF</color>
     <color name="ui_inner_card_stroke">@color/surface_variant</color>
