@@ -1,45 +1,33 @@
 
-<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="primary">#4CC3FF</color>
     <color name="on_primary">#071923</color>
-
     <color name="secondary">#1E95DF</color>
     <color name="on_secondary">#071923</color>
-
     <color name="primary_container">#102B3A</color>
     <color name="on_primary_container">#8EDBFF</color>
-
     <color name="tertiary">#34AAED</color>
     <color name="on_tertiary">#071923</color>
     <color name="external_mod_ad">#FFB74D</color>
-
     <color name="error">#F87171</color>
     <color name="on_error">#000000</color>
-
     <color name="background">#000000</color>
     <color name="surface">#151518</color>
     <color name="surface_variant">#1A1A1A</color>
     <color name="on_background">#FAFAFA</color>
     <color name="on_surface">#FAFAFA</color>
     <color name="on_surface_variant">#8EDBFF</color>
-
     <color name="outline">#2C3B44</color>
     <color name="divider">#333333</color>
-
     <color name="white">#FFFFFF</color>
     <color name="scrim">#99000000</color>
-
     <color name="glow_green">#34AAED</color>
     <color name="glow_cyan">#4CC3FF</color>
-
     <color name="abi_label_text">#FFFFFF</color>
     <color name="accent_text">#4CC3FF</color>
-
     <color name="text_primary">#FAFAFA</color>
     <color name="text_secondary">#A1A1AA</color>
     <color name="qa_icon_color">#FAFAFA</color>
-
     <color name="ui_chrome">@color/surface</color>
     <color name="ui_default">#27272A</color>
     <color name="ui_segment">@color/primary</color>
